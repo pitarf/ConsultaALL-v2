@@ -13,7 +13,8 @@ import {
   Phone, 
   FileText, 
   Building2, 
-  Clock 
+  Clock,
+  Mail
 } from 'lucide-react';
 
 interface BlockedItem {
@@ -35,7 +36,7 @@ export default function BloqueiosClient({ initialBlockedList }: { initialBlocked
   const [loading, setLoading] = useState(false);
 
   // Estados do formulário de inserção
-  const [type, setType] = useState<'CPF' | 'TELEFONE' | 'CNPJ' | 'PLACA' | 'NOME'>('CPF');
+  const [type, setType] = useState<'CPF' | 'TELEFONE' | 'CNPJ' | 'PLACA' | 'NOME' | 'EMAIL'>('CPF');
   const [value, setValue] = useState('');
   const [reason, setReason] = useState('');
 
@@ -139,6 +140,13 @@ export default function BloqueiosClient({ initialBlockedList }: { initialBlocked
             PLACA
           </span>
         );
+      case 'EMAIL':
+        return (
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+            <Mail className="w-3 h-3" />
+            E-MAIL
+          </span>
+        );
       default:
         return (
           <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-slate-500/10 text-slate-600 dark:text-slate-400">
@@ -161,7 +169,7 @@ export default function BloqueiosClient({ initialBlockedList }: { initialBlocked
       <div className="bg-white dark:bg-card border border-slate-200 dark:border-white/5 rounded-3xl p-5 sm:p-6 md:p-8 shadow-sm">
         <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
           <Ban className="w-5 h-5 text-red-500 flex-shrink-0" />
-          <span>Bloquear Novo Dado (CPF, CNPJ, Placa, Telefone ou Nome)</span>
+          <span>Bloquear Novo Dado (CPF, CNPJ, Placa, Telefone, Nome ou E-mail)</span>
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
           Os registros cadastrados aqui serão bloqueados para consultas em todos os módulos da plataforma imediatamente.
@@ -180,6 +188,7 @@ export default function BloqueiosClient({ initialBlockedList }: { initialBlocked
               <option value="CPF">CPF</option>
               <option value="NOME">Nome Completo</option>
               <option value="TELEFONE">Telefone</option>
+              <option value="EMAIL">E-mail</option>
               <option value="CNPJ">CNPJ</option>
               <option value="PLACA">Placa de Veículo</option>
             </select>
@@ -187,15 +196,17 @@ export default function BloqueiosClient({ initialBlockedList }: { initialBlocked
 
           <div>
             <label className="block text-xs font-bold text-slate-500 uppercase mb-2">
-              {type === 'NOME' ? 'Nome do Titular' : type === 'PLACA' ? 'Placa do Veículo' : 'Valor (números)'}
+              {type === 'NOME' ? 'Nome do Titular' : type === 'EMAIL' ? 'Endereço de E-mail' : type === 'PLACA' ? 'Placa do Veículo' : 'Valor (números)'}
             </label>
             <input
-              type="text"
+              type={type === 'EMAIL' ? 'email' : 'text'}
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder={
                 type === 'NOME' 
                   ? 'Ex: Nome Sobrenome Completo' 
+                  : type === 'EMAIL'
+                  ? 'Ex: exemplo@email.com'
                   : type === 'PLACA' 
                   ? 'Ex: ABC1D23 ou ABC-1234' 
                   : 'Apenas números'

@@ -1183,9 +1183,9 @@ export async function getBlockedDataList() {
 }
 
 /**
- * Adiciona um valor (CPF, Telefone, etc) à lista de bloqueios LGPD
+ * Adiciona um valor (CPF, Telefone, E-mail, etc) à lista de bloqueios LGPD
  */
-export async function addBlockedData(type: 'CPF' | 'TELEFONE' | 'CNPJ' | 'PLACA' | 'NOME', value: string, reason?: string) {
+export async function addBlockedData(type: 'CPF' | 'TELEFONE' | 'CNPJ' | 'PLACA' | 'NOME' | 'EMAIL', value: string, reason?: string) {
   await checkAdmin();
 
   if (!value.trim()) {
@@ -1198,6 +1198,11 @@ export async function addBlockedData(type: 'CPF' | 'TELEFONE' | 'CNPJ' | 'PLACA'
     cleanValue = cleanValue.toUpperCase().replace(/\s+/g, ' ');
     if (cleanValue.length < 3) {
       return { error: 'O nome para bloqueio deve conter pelo menos 3 caracteres.' };
+    }
+  } else if (type === 'EMAIL') {
+    cleanValue = cleanValue.toLowerCase();
+    if (!cleanValue.includes('@') || !cleanValue.includes('.')) {
+      return { error: 'Informe um endereço de e-mail válido para bloqueio.' };
     }
   } else if (type === 'PLACA') {
     cleanValue = cleanValue.replace(/-/g, '').toUpperCase();

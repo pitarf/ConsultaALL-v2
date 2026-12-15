@@ -73,6 +73,12 @@ export async function realizarConsulta(
       where: { type: 'NOME', value: normalizedName }
     });
     if (blocked) isBlocked = true;
+  } else if (target === 'email') {
+    const cleanEmail = cleanQuery.trim().toLowerCase();
+    const blocked = await prisma.blockedData.findFirst({
+      where: { value: cleanEmail }
+    });
+    if (blocked) isBlocked = true;
   } else if (target === 'placa') {
     const cleanPlaca = cleanQuery.replace(/-/g, '').toUpperCase();
     const blocked = await prisma.blockedData.findFirst({

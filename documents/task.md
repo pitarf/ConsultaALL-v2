@@ -220,3 +220,9 @@
 *Este split remove o fallback simplificado de Enriquecimento de Lead e unifica as buscas por telefone na Pesquisa Avançada V2 para entrega completa de dados e filiação.*
 - [x] **Remoção de Fallback de Lead:** Eliminada a chamada para `EnriquecimentoLead` em `direct-data.ts`.
 - [x] **Pesquisa Avançada Completa:** Busca por telefone agora sempre gera e processa via Pesquisa Avançada V2 (`ProcessingIds` + `ViewSearch`).
+
+## SPLIT 19: Bloqueio de E-mail na Blocklist LGPD (✅ CONCLUÍDO)
+*Este split adiciona suporte completo ao bloqueio de endereços de e-mail no painel administrativo e na validação de consultas.*
+- [x] **Backend (`admin.ts`):** Adicionado tipo `'EMAIL'` em `addBlockedData` com sanitização (`toLowerCase`) e validação de formato.
+- [x] **Validação nas Consultas (`consultas.ts`):** Verificação automática na `blockedData` para buscas por e-mail antes da cobrança.
+- [x] **Interface Admin (`BloqueiosClient.tsx`):** Nova opção "E-mail" no seletor de tipo, campo dedicado e badge visual.

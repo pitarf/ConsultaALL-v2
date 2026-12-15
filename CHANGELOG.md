@@ -2,6 +2,12 @@
 
 Todas as mudanças notáveis para este projeto serão documentadas neste arquivo.
 
+## [1.2.14] - 2026-12-14
+### Adicionado & Conformidade LGPD
+- **Bloqueio de E-mail na Blocklist LGPD:**
+  - **Painel Admin (`/admin/bloqueios`):** Adicionada a opção `E-mail` no seletor de tipos de bloqueio (`BloqueiosClient.tsx`), com input específico, placeholder e badge visual própria.
+  - **Backend (`admin.ts` e `consultas.ts`):** Incluído o tipo `'EMAIL'` em `addBlockedData` com sanitização em minúsculas e validação de formato, além da checagem automática na blocklist antes de executar consultas por e-mail.
+
 ## [1.2.13] - 2026-11-26
 ### Aprimorado & Pesquisa Avançada por Telefone
 - **Migração Definitiva de Telefone para Pesquisa Avançada V2:**
